@@ -2782,7 +2782,7 @@ body {
   grid-template-columns: 1fr;
 }
 
-/* Device frame: on wide screens the page scrolls inside a tablet-like bezel. */
+/* Device: on wide screens the page scrolls inside a square screen. */
 .device,
 .device__screen {
   display: contents;
@@ -2801,33 +2801,20 @@ body {
     background: #2a2825;
   }
 
+  /* A square screen at the proportions of a 10cm square with R3mm corners. */
   .device {
-    --bezel: 16px;
-    position: relative;
+    --side: min(var(--page-width), calc(100dvh - 48px), calc(100vw - 48px));
     display: block;
-    box-sizing: content-box;
-    width: var(--page-width);
-    height: calc(100dvh - 2 * var(--bezel) - 48px);
-    padding: var(--bezel);
-    border-radius: 44px;
-    background: #0c0c0c;
-    box-shadow:
-      inset 0 0 0 1px #2e2e2e,
-      0 0 0 1px #000,
-      0 28px 70px rgba(0, 0, 0, 0.55);
+    width: var(--side);
+    height: var(--side);
+    overflow: hidden;
+    border-radius: calc(var(--side) * 0.03);
+    box-shadow: 0 28px 70px rgba(0, 0, 0, 0.55);
   }
 
-  .device::before {
-    position: absolute;
-    z-index: 1;
-    top: 6px;
-    left: 50%;
-    width: 5px;
-    height: 5px;
-    border-radius: 50%;
-    background: #262626;
-    content: "";
-    transform: translateX(-50%);
+  .device .site-masthead,
+  .device .portfolio-view {
+    max-width: var(--side);
   }
 
   .device__screen {
@@ -2836,7 +2823,6 @@ body {
     overflow-x: hidden;
     overflow-y: auto;
     overscroll-behavior: contain;
-    border-radius: 28px;
     background: #000;
     scrollbar-width: none;
   }
