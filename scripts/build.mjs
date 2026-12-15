@@ -144,13 +144,15 @@ const html = `<!doctype html>
     </script>
   </head>
   <body class="view-portfolio">
+    <div class="device">
+    <div class="device__screen">
     <header class="site-masthead">
       <div class="site-masthead__top">
         <p class="site-masthead__place">SHINJIRO MORIYA / TOKYO</p>
         <nav class="site-masthead__nav" aria-label="Primary navigation">
           <a href="#conditions-title">Projects</a><a href="#company-title">Company</a><a href="#philosophy-title">Ideas</a><a href="#manifesto-title">Manifesto</a>
         </nav>
-        <a class="masthead-contact" href="${e(content.manifesto.contact_url)}" target="_blank" rel="noopener noreferrer">${e(content.manifesto.contact_label)}<span aria-hidden="true">↗</span></a>
+        <a class="masthead-contact" href="${e(content.manifesto.contact_url)}" target="_blank" rel="noopener noreferrer">${e(content.manifesto.contact_label)}<svg class="masthead-contact__icon" viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9.5 2.5h4v4" /><path d="M13.5 2.5 7.5 8.5" /><path d="M12 9.5v3a1 1 0 0 1-1 1H3.5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h3" /></svg></a>
       </div>
       <div class="site-masthead__name" data-fit-text aria-hidden="true">SHIN<span>JIROMO</span>RIYA</div>
     </header>
@@ -163,6 +165,8 @@ const html = `<!doctype html>
       <div class="portfolio-view__archive">${renderTimeline(content.timeline)}${renderJournal(content.journal)}</div>
       ${renderManifesto(content.manifesto)}
     </main>
+    </div>
+    </div>
   </body>
 </html>
 `;
