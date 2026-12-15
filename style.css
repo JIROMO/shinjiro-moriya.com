@@ -2847,3 +2847,16 @@ body {
 .portfolio-view .chapter > blockquote {
   padding-left: 14px;
 }
+
+/* The marquee keeps running even with Reduce Motion on (it is a slow, linear
+   drift with no parallax). Touching or hovering it pauses it for reading. */
+@media (prefers-reduced-motion: reduce) {
+  .portfolio-view .marquee div {
+    animation-duration: 40s !important;
+    animation-iteration-count: infinite !important;
+  }
+}
+
+.portfolio-view .marquee:is(:hover, :active) div {
+  animation-play-state: paused;
+}
