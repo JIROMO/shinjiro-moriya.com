@@ -2065,6 +2065,7 @@ body {
   display: grid;
   grid-template-columns: 1fr auto auto;
   gap: clamp(22px, 4vw, 58px);
+  align-items: center;
 }
 
 .site-masthead__place {
@@ -2077,21 +2078,20 @@ body {
   margin: 0;
 }
 
+/* Same voice as the nav links; only the arrow marks it as leaving the page. */
 .masthead-contact {
   display: flex;
-  gap: 18px;
-  padding-bottom: 5px;
-  border-bottom: 1px solid #fff;
+  align-items: baseline;
+  gap: 6px;
   color: #fff;
-  font: 11px/1 ui-monospace, SFMono-Regular, Menlo, monospace;
+  font: inherit;
+  font-size: 14px;
   letter-spacing: 0;
   text-decoration: none;
-  text-transform: uppercase;
 }
 
 .masthead-contact:hover {
   color: var(--portfolio-a);
-  border-color: var(--portfolio-a);
 }
 
 .site-masthead__name {
@@ -2450,7 +2450,7 @@ body {
   }
 
   .masthead-contact {
-    font-size: 9px;
+    font-size: 12px;
   }
 
   .site-masthead__name {
