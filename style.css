@@ -758,6 +758,11 @@ blockquote {
   line-height: 1.6;
 }
 
+.company-facts dd a {
+  color: inherit;
+  text-underline-offset: 0.2em;
+}
+
 .work-list {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));

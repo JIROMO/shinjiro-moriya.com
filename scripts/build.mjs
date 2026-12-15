@@ -71,7 +71,7 @@ const renderModular = (data) => `
 const renderCompany = (data) => `
     <section class="chapter company" aria-labelledby="company-title">
       <p class="chapter-number">${e(data.number)}</p><h2 id="company-title">${e(data.title)}</h2>
-      <div class="company-panel"><div><p class="company-kicker">${e(data.kicker)}</p><p class="company-lead">${e(data.lead)}</p></div><dl class="company-facts" aria-label="JIROMO company facts">${data.facts.map((fact) => `<div><dt>${e(fact.label)}</dt><dd>${e(fact.value)}</dd></div>`).join("")}</dl></div>
+      <div class="company-panel"><div><p class="company-kicker">${e(data.kicker)}</p><p class="company-lead">${e(data.lead)}</p></div><dl class="company-facts" aria-label="JIROMO company facts">${data.facts.map((fact) => `<div><dt>${e(fact.label)}</dt><dd>${fact.url ? `<a href="${e(fact.url)}">${e(fact.value)}</a>` : e(fact.value)}</dd></div>`).join("")}</dl></div>
       <div class="work-list">${data.works.map((work) => {
         const url = String(work.url ?? "").trim();
         const body = `<h3>${e(work.name)}</h3><p>${e(work.description)}</p>`;
