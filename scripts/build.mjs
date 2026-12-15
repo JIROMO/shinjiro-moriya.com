@@ -19,6 +19,8 @@ const e = (value) => String(value)
   .replaceAll('"', "&quot;")
   .replaceAll("'", "&#039;");
 
+const renderLines = (lines) => [lines].flat().map((line) => `<span class="text-line">${e(line)}</span>`).join("");
+
 const renderHero = (hero) => `
     <header class="hero hero--portfolio" aria-labelledby="hero-title">
       <div class="site-mark" aria-label="Shinjiro Moriya">SM</div>
@@ -50,7 +52,7 @@ const renderSoftware = (data) => `
     <section class="chapter software" aria-labelledby="software-title">
       <p class="chapter-number">${e(data.number)}</p><h2 id="software-title">${e(data.title)}</h2>
       <div class="orbit" aria-label="Fields Shinjiro Moriya has explored">${data.fields.map((field) => `<span>${e(field)}</span>`).join("")}</div>
-      <p class="section-note">${e(data.note)}</p>
+      <p class="section-note">${renderLines(data.note)}</p>
     </section>`;
 
 const renderConditions = (data) => `
@@ -65,13 +67,13 @@ const renderModular = (data) => `
       <p class="modular-intro">${data.lead.map(e).join("<br />")}</p>
       <div class="scale-map" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
       <div class="module-ladder">${data.modules.map((module) => `<div class="module-card"><span>${e(module.type)}</span><strong>${e(module.name)}</strong><p>${e(module.description)}</p></div>`).join("")}</div>
-      <p class="maxim">${e(data.maxim[0])}<br />${e(data.maxim[1])}</p>
+      <p class="maxim">${renderLines(data.maxim)}</p>
     </section>`;
 
 const renderCompany = (data) => `
     <section class="chapter company" aria-labelledby="company-title">
       <p class="chapter-number">${e(data.number)}</p><h2 id="company-title">${e(data.title)}</h2>
-      <div class="company-panel"><div><p class="company-kicker">${e(data.kicker)}</p><p class="company-lead">${e(data.lead)}</p></div><dl class="company-facts" aria-label="JIROMO company facts">${data.facts.map((fact) => `<div><dt>${e(fact.label)}</dt><dd>${fact.url ? `<a href="${e(fact.url)}">${e(fact.value)}</a>` : e(fact.value)}</dd></div>`).join("")}</dl></div>
+      <div class="company-panel"><div><p class="company-kicker">${e(data.kicker)}</p><p class="company-lead">${renderLines(data.lead)}</p></div><dl class="company-facts" aria-label="JIROMO company facts">${data.facts.map((fact) => `<div><dt>${e(fact.label)}</dt><dd>${fact.url ? `<a href="${e(fact.url)}">${e(fact.value)}</a>` : e(fact.value)}</dd></div>`).join("")}</dl></div>
       <div class="work-list">${data.works.map((work) => {
         const url = String(work.url ?? "").trim();
         const body = `<h3>${e(work.name)}</h3><p>${e(work.description)}</p>`;

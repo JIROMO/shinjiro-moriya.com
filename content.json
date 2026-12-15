@@ -29,7 +29,7 @@
     "number": "Chapter 02",
     "title": "Software was only the beginning.",
     "fields": ["Systems", "Infrastructure", "Intelligence", "Materials", "Geometry", "Interfaces", "Modularity", "Community", "Tools"],
-    "note": "これらは目的ではない。すべて、創造の条件を設計するための手段だった。"
+    "note": ["これらは目的ではない。", "すべて、創造の条件を設計するための手段だった。"]
   },
   "modular": {
     "number": "Chapter 03",
@@ -57,7 +57,7 @@
     "number": "Interlude",
     "title": "The company is the workshop.",
     "kicker": "株式会社JIROMO / Founded in January 2023",
-    "lead": "個人の思想は、会社という器を持つことで反復可能な実験になる。",
+    "lead": ["個人の思想は、", "会社という器を持つことで", "反復可能な実験になる。"],
     "facts": [
       {"label": "Representative", "value": "守屋 慎二郎"},
       {"label": "Business", "value": "ブランドProfondienの運営、自社Webサービスの開発・運営、受託開発"},
