@@ -130,6 +130,9 @@ const html = `<!doctype html>
     <meta name="twitter:description" content="${e(content.site.og_description)}" />
     <meta name="twitter:image" content="${e(content.site.og_image)}" />
     <link rel="icon" href="favicon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400..900&amp;family=IBM+Plex+Mono:wght@400;500;700&amp;family=Zen+Kaku+Gothic+New:wght@400;700;900&amp;display=swap" />
     <link rel="stylesheet" href="style.css?v=${assetVersion}" />
     <script src="motion.js?v=${assetVersion}" defer></script>
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-3P4E9305L4"></script>
